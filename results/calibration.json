@@ -1,0 +1,7 @@
+{
+  "temperature": 0.8004032012322961,
+  "abstention_threshold": 0.6,
+  "fit_on": "validation",
+  "n_val": 70,
+  "method": "temperature_scaling_nll"
+}

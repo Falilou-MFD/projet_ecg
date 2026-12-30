@@ -1,0 +1,238 @@
+{
+  "n_test": 71,
+  "class_support": {
+    "Normal": 20,
+    "IDM": 4,
+    "Antecedent_IDM": 13,
+    "Arythmie": 34
+  },
+  "accuracy": 0.5774647887323944,
+  "balanced_accuracy": 0.551527149321267,
+  "macro_f1": 0.5399280401815898,
+  "weighted_f1": 0.5978848071525842,
+  "macro_auroc": 0.8616774109992602,
+  "macro_average_precision": 0.6815475239446918,
+  "per_class": {
+    "Normal": {
+      "precision": 0.5,
+      "sensitivity_recall": 0.55,
+      "specificity": 0.7843137254901961,
+      "f1": 0.5238095238095238,
+      "auroc": 0.7872549019607843,
+      "average_precision": 0.5838631487052428,
+      "support": 20
+    },
+    "IDM": {
+      "precision": 0.5,
+      "sensitivity_recall": 0.5,
+      "specificity": 0.9701492537313433,
+      "f1": 0.5,
+      "auroc": 0.9365671641791046,
+      "average_precision": 0.5625,
+      "support": 4
+    },
+    "Antecedent_IDM": {
+      "precision": 0.3333333333333333,
+      "sensitivity_recall": 0.5384615384615384,
+      "specificity": 0.7586206896551724,
+      "f1": 0.4117647058823529,
+      "auroc": 0.7944297082228117,
+      "average_precision": 0.6655563976253631,
+      "support": 13
+    },
+    "Arythmie": {
+      "precision": 0.875,
+      "sensitivity_recall": 0.6176470588235294,
+      "specificity": 0.918918918918919,
+      "f1": 0.7241379310344828,
+      "auroc": 0.9284578696343402,
+      "average_precision": 0.9142705494481613,
+      "support": 34
+    }
+  },
+  "confusion_matrix": [
+    [
+      11,
+      1,
+      8,
+      0
+    ],
+    [
+      0,
+      2,
+      1,
+      1
+    ],
+    [
+      4,
+      0,
+      7,
+      2
+    ],
+    [
+      7,
+      1,
+      5,
+      21
+    ]
+  ],
+  "labels": [
+    "Normal",
+    "IDM",
+    "Antecedent_IDM",
+    "Arythmie"
+  ],
+  "calibration": {
+    "temperature": 0.8004032012322961,
+    "ece_before": 0.13230239127723264,
+    "ece_after": 0.14183356980984568,
+    "brier_before": 0.53417033059748,
+    "brier_after": 0.5347373208683173,
+    "nll_before": 0.9740487930012933,
+    "nll_after": 0.9844966597719093
+  },
+  "abstention": [
+    {
+      "threshold": 0.4,
+      "coverage": 0.9154929577464789,
+      "n_accepted": 65,
+      "n_abstained": 6,
+      "accuracy_accepted": 0.5846153846153846,
+      "macro_f1_accepted": 0.5266018907563026
+    },
+    {
+      "threshold": 0.5,
+      "coverage": 0.6619718309859155,
+      "n_accepted": 47,
+      "n_abstained": 24,
+      "accuracy_accepted": 0.7021276595744681,
+      "macro_f1_accepted": 0.6705128205128206
+    },
+    {
+      "threshold": 0.6,
+      "coverage": 0.323943661971831,
+      "n_accepted": 23,
+      "n_abstained": 48,
+      "accuracy_accepted": 0.8695652173913043,
+      "macro_f1_accepted": 0.5963963963963964
+    },
+    {
+      "threshold": 0.7,
+      "coverage": 0.23943661971830985,
+      "n_accepted": 17,
+      "n_abstained": 54,
+      "accuracy_accepted": 0.8823529411764706,
+      "macro_f1_accepted": 0.4
+    },
+    {
+      "threshold": 0.8,
+      "coverage": 0.19718309859154928,
+      "n_accepted": 14,
+      "n_abstained": 57,
+      "accuracy_accepted": 0.8571428571428571,
+      "macro_f1_accepted": 0.3958333333333333
+    },
+    {
+      "threshold": 0.9,
+      "coverage": 0.09859154929577464,
+      "n_accepted": 7,
+      "n_abstained": 64,
+      "accuracy_accepted": 1.0,
+      "macro_f1_accepted": 0.5
+    }
+  ],
+  "bootstrap_ci_95": {
+    "accuracy": [
+      0.4647887323943662,
+      0.6901408450704225
+    ],
+    "balanced_accuracy": [
+      0.38689468125960064,
+      0.7213349184782607
+    ],
+    "macro_f1": [
+      0.3740051424969263,
+      0.670352864322447
+    ],
+    "Normal": [
+      0.3333333333333333,
+      0.75
+    ],
+    "IDM": [
+      0.0,
+      1.0
+    ],
+    "Antecedent_IDM": [
+      0.25,
+      0.8004545454545451
+    ],
+    "Arythmie": [
+      0.45161290322580644,
+      0.7878787878787878
+    ]
+  },
+  "n_boot": 1000,
+  "class_labels_fr": {
+    "Normal": "Normal",
+    "IDM": "Infarctus du myocarde (IDM)",
+    "Antecedent_IDM": "Antécédent d'infarctus du myocarde",
+    "Arythmie": "Arythmie / battement anormal"
+  },
+  "model_info": {
+    "architecture": "EfficientNetB0 + tête Dense(128)",
+    "fine_tuning_from": "block6a_expand_conv",
+    "selected_checkpoint": "phase2_finetuned.keras",
+    "training_time_sec": 2145.8,
+    "config": {
+      "DATASET_ID": "gwbz3fsgp8",
+      "DATASET_VERSION": 2,
+      "DATASET_DOI": "10.17632/gwbz3fsgp8.2",
+      "CLASSES": [
+        "Normal",
+        "IDM",
+        "Antecedent_IDM",
+        "Arythmie"
+      ],
+      "IMG_SIZE": 224,
+      "KEEP_ASPECT_RATIO": true,
+      "USE_CLAHE": false,
+      "USE_DENOISE": false,
+      "RANDOM_SEED": 42,
+      "DEDUPLICATE": true,
+      "NEAR_DUPLICATE_CORR_THRESHOLD": 0.995,
+      "BASE_MODEL": "EfficientNetB0",
+      "FINE_TUNE_FROM_LAYER": "block6a_expand_conv",
+      "BATCH_SIZE": 16,
+      "EPOCHS_HEAD": 30,
+      "EPOCHS_FINETUNE": 20,
+      "LEARNING_RATE_HEAD": 0.001,
+      "LEARNING_RATE_FINETUNE": 1e-05,
+      "PATIENCE_HEAD": 8,
+      "PATIENCE_FINETUNE": 6,
+      "USE_CLASS_WEIGHTS": true,
+      "AUGMENTATION": {
+        "rotation_factor": 0.02,
+        "translation_factor": 0.04,
+        "zoom_factor": 0.05,
+        "contrast_factor": 0.12,
+        "brightness_factor": 0.08
+      },
+      "ABSTENTION_THRESHOLD": 0.6
+    }
+  },
+  "baselines": {
+    "majority": {
+      "name": "classe majoritaire",
+      "predicted_class_index": 3,
+      "accuracy": 0.4788732394366197,
+      "balanced_accuracy": 0.25,
+      "macro_f1": 0.1619047619047619
+    },
+    "logistic_regression_32x32": {
+      "name": "régression logistique (images 32x32, class_weight=balanced)",
+      "accuracy": 0.676056338028169,
+      "balanced_accuracy": 0.5664592760180995,
+      "macro_f1": 0.5494347945960849
+    }
+  }
+}

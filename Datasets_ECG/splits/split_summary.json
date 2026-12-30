@@ -1,0 +1,53 @@
+{
+  "seed": 42,
+  "n_raw_files": 928,
+  "n_excluded_duplicates": 437,
+  "n_images_split": 491,
+  "counts_raw": {
+    "Normal": 284,
+    "IDM": 239,
+    "Antecedent_IDM": 172,
+    "Arythmie": 233
+  },
+  "counts_unique": {
+    "Normal": 142,
+    "IDM": 30,
+    "Antecedent_IDM": 86,
+    "Arythmie": 233
+  },
+  "counts": {
+    "train": {
+      "Normal": 102,
+      "IDM": 22,
+      "Antecedent_IDM": 60,
+      "Arythmie": 166
+    },
+    "val": {
+      "Normal": 20,
+      "IDM": 4,
+      "Antecedent_IDM": 13,
+      "Arythmie": 33
+    },
+    "test": {
+      "Normal": 20,
+      "IDM": 4,
+      "Antecedent_IDM": 13,
+      "Arythmie": 34
+    }
+  },
+  "totals": {
+    "train": 350,
+    "val": 70,
+    "test": 71
+  },
+  "proportions": {
+    "train": 0.7128,
+    "val": 0.1426,
+    "test": 0.1446
+  },
+  "dataset": {
+    "id": "gwbz3fsgp8",
+    "doi": "10.17632/gwbz3fsgp8.2",
+    "license": "CC BY 4.0"
+  }
+}
