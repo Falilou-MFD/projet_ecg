@@ -1,0 +1,30 @@
+# --- Environnements virtuels ---
+.venv/
+venv/
+env/
+ENV/
+
+# --- Python ---
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.ipynb_checkpoints/
+
+# --- Données téléchargées (≈ 600 Mo ; reproductibles via `python data.py download`) ---
+Datasets_ECG/raw/
+Datasets_ECG/processed/
+*.part
+
+# --- Checkpoints intermédiaires (le modèle final models/ecg_classifier.keras est versionné) ---
+models/phase1_head.keras
+models/phase2_finetuned.keras
+models/*.h5
+models/smoke_test.keras
+
+# --- Divers ---
+.DS_Store
+Thumbs.db
+*.log

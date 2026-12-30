@@ -1,27 +1,33 @@
 # =============================================================================
-# REQUIREMENTS.TXT - Dépendances du Projet ECG
+# Projet ECG V2 — Dépendances Python
+# =============================================================================
+# Python recommandé : 3.10 à 3.12 (testé avec Python 3.12 ; Python 3.14 n'est
+# pas encore supporté par TensorFlow).
+#
+# Versions testées lors de la validation V2 (Windows, CPU uniquement) :
+#   python -m pip install -r requirements.txt
 # =============================================================================
 
-# Deep Learning
-tensorflow==2.15.0
-keras==2.15.0
+tensorflow-cpu==2.22.1
+keras==3.16.0
+numpy==2.3.5
+opencv-python-headless==5.1.0.95
+scikit-learn==1.10.0
+pandas==3.1.2
+matplotlib==3.11.2
+seaborn==0.13.2
+Pillow==13.0.0
+scipy==1.18.1
+tqdm==4.70.2
+pytest==9.2.0
 
-# Computer Vision
-opencv-python==4.8.1.78
-
-# Data Science
-numpy==1.24.3
-pandas==2.1.0
-scikit-learn==1.3.0
-
-# Visualisation
-matplotlib==3.8.0
-seaborn==0.12.2
-
-# Utilitaires
-tqdm==4.66.1
-pillow==10.0.0
-
-# Jupyter (optionnel)
-notebook==7.0.3
-ipykernel==6.25.2
+# --- Note important : numpy ---
+# numpy ≥ 2.6 casse l'import de TensorFlow 2.22.1
+# (AttributeError: 'builtin_function_or_method' object has no attribute '_tf_api_names').
+# La version 2.3.5 est volontairement épinglée.
+#
+# --- Variante GPU ---
+# Remplacer `tensorflow-cpu` par `tensorflow==2.22.1` (CUDA/cuDNN requis).
+#
+# --- Notebook (optionnel) ---
+# pip install nbformat==5.11.1 nbconvert==7.18.0 ipykernel==7.4.0
