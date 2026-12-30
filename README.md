@@ -1,7 +1,40 @@
 # Projet ECG — Classification d'images ECG par apprentissage profond (V2)
 
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb)
+[![Python 3.10–3.12](https://img.shields.io/badge/python-3.10--3.12-blue)](https://www.python.org/)
+[![TensorFlow 2.22](https://img.shields.io/badge/TensorFlow-2.22-FF6F00)](https://www.tensorflow.org/)
+
 > **Démonstrateur de recherche — résultat non validé cliniquement — ne constitue pas un
 > dispositif médical ni un diagnostic.**
+
+## Contexte — projet de Computer Vision
+
+Ce projet est un **projet de vision par ordinateur appliquée à l'imagerie médicale** :
+classer automatiquement des **images d'électrocardiogrammes 12 dérivations** (photographies
+/ scans JPEG de comptes rendus d'ECG, 2213×1572) en 4 classes cliniques (`Normal`, `IDM`,
+`Antecedent_IDM`, `Arythmie`). Il couvre la chaîne complète d'un projet de *computer
+vision* moderne, avec un souci particulier de rigueur méthodologique :
+
+- **Jeu de données image** : 928 fichiers téléchargés et vérifiés par SHA-256, **déduplication
+  par hachage + quasi-doublons** → 491 images uniques, split stratifié sans fuite
+  (train 350 / val 70 / test 71) ;
+- **Prétraitement d'images** : niveaux de gris, *letterbox* 224×224 à ratio conservé,
+  normalisation `[0, 1]`, débruitage/CLAHE en options d'ablation ;
+- **Apprentissage profond par transfert** : **EfficientNetB0** pré-entraîné sur ImageNet
+  (TensorFlow/Keras), *data augmentation* (rotation, translation, zoom, contraste,
+  luminosité), fine-tuning progressif en 2 phases, pondération des classes ;
+- **Évaluation rigoureuse** : accuracy, *balanced accuracy*, macro-F1, sensibilité et
+  spécificité par classe, AUROC, intervalles de confiance par bootstrap, **calibration**
+  (température, ECE, Brier) et **abstention** ;
+- **Explicabilité visuelle** : cartes **Grad-CAM** pour visualiser les régions de l'image
+  qui influencent la prédiction ;
+- **Bonnes pratiques** : baselines (classe majoritaire, régression logistique),
+  tests `pytest`, notebook reproductible, fiche modèle et rapport d'audit.
+
+> **Portfolio** : voir la section [Partager sur Colab / portfolio](#partager-sur-colab--portfolio).
+> Le notebook `ecg_projet_complet.ipynb` s'ouvre et s'exécute directement dans Google Colab
+> (clone du dépôt, installation des dépendances manquantes et téléchargement des données
+> automatiques).
 
 Ce dépôt entraîne et évalue un classifieur d'images d'électrocardiogrammes (ECG 12
 dérivations) en **4 classes** :
@@ -72,6 +105,38 @@ d'un jeu présentant un biais de sélection. Détail : `docs/RAPPORT_V2.md`, `MO
 Figures produites : `results/confusion_matrix.png`, `results/roc_curves.png`,
 `results/calibration_curve.png`, `results/training_curves.png`,
 `results/gradcam_examples.png`.
+
+---
+
+## Partager sur Colab / portfolio
+
+Le dépôt est **public** et le notebook est prêt pour Google Colab :
+
+1. Cliquez sur le badge **Open in Colab** en haut de ce README, ou ouvrez :
+   <https://colab.research.google.com/github/Falilou-MFD/projet_ecg/blob/V2/ecg_projet_complet.ipynb>
+2. Cliquez sur **Exécuter tout** (*Runtime → Run all*). La première cellule :
+   - clone le dépôt (branche `V2`) dans `/content/projet_ecg` ;
+   - installe les paquets manquants (`opencv-python-headless`, `scikit-learn`, `seaborn`, `tqdm`) ;
+   - télécharge les données brutes (~587 Mo, vérifiées SHA-256) si elles sont absentes ;
+   - puis le notebook charge le modèle entraîné, affiche les résultats, les figures,
+     les Grad-CAM et lance une prédiction de démonstration.
+3. Pour le portfolio, partagez le lien Colab du notebook **ou** le lien GitHub de la
+   branche `V2`. Vous pouvez aussi ajouter une capture de `results/gradcam_examples.png`,
+   de la matrice de confusion et du tableau de métriques.
+
+Remarques :
+
+- le notebook ne ré-entraîne pas le modèle (il consomme les artefacts versionnés :
+  `models/ecg_classifier.keras`, `results/`) ; sur Colab, une ré-exécution complète prend
+  environ 1 à 3 minutes, surtout pour le téléchargement des données ;
+- pour **ré-entraîner** dans Colab : `!python data.py prepare` puis `!python train.py`
+  (long sur CPU ; un GPU Colab accélère nettement, installer alors
+  `tensorflow==2.22.1` au lieu de `tensorflow-cpu`) ;
+- le dépôt est sous licence MIT (code) et les données sources sous CC BY 4.0 (voir
+  `LICENSE` et `README` section Données) : conservez la citation de Khan, Hussain &
+  Malik (2021) si vous réutilisez les données ou les figures ;
+- rappelez toujours dans votre portfolio qu'il s'agit d'un **démonstrateur de recherche**
+  et non d'un dispositif médical.
 
 ---
 

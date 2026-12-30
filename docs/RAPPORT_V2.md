@@ -4,6 +4,13 @@
 > Ce rapport documente la refonte V2 du projet ECG, consécutive à l'audit de la V1
 > (`docs/AUDIT_V1.md`).
 
+**Contexte Computer Vision** : ce projet relève de la vision par ordinateur appliquée à
+l'imagerie médicale — classification d'images d'ECG 12 dérivations par un CNN
+(EfficientNetB0, apprentissage par transfert), avec déduplication d'images, prétraitement
+et augmentation, évaluation calibrée (macro-F1, AUROC, IC bootstrap, ECE), abstention,
+explicabilité Grad-CAM et baselines. Le notebook `ecg_projet_complet.ipynb` est exécutable
+dans Google Colab (badge dans le `README.md`).
+
 ---
 
 ## 1. Résumé exécutif

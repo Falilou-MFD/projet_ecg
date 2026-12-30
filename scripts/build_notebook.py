@@ -56,6 +56,59 @@ Les résultats complets, les limites et la fiche modèle sont dans `README.md`, 
 """))
 
     cells.append(md("""
+## Contexte : projet de Computer Vision
+
+Ce projet est un **projet de vision par ordinateur appliquée à l'imagerie médicale** :
+classification d'images d'électrocardiogrammes 12 dérivations (JPEG 2213×1572) en 4 classes
+à l'aide d'un **réseau de neurones convolutif** pré-entraîné (EfficientNetB0, transfert
+d'apprentissage), avec :
+
+- **déduplication d'images** (SHA-256 + quasi-doublons) et split sans fuite train/val/test ;
+- **prétraitement d'images** : niveaux de gris, letterbox, normalisation, augmentation ;
+- **évaluation** : macro-F1, AUROC, sensibilité/spécificité, IC bootstrap, calibration, abstention ;
+- **explicabilité visuelle** : Grad-CAM ;
+- **reproductibilité** : tests, baselines, documentation.
+
+> **Google Colab** : ce notebook est prévu pour être exécuté directement dans Colab. La
+> cellule suivante clone automatiquement le dépôt (branche `V2`), installe les quelques
+> dépendances manquantes et télécharge les données brutes (~587 Mo, vérifiées SHA-256).
+> En cas d'erreur de chargement du modèle liée à une version de Keras différente de celle
+> de Colab, exécuter `!pip install -r requirements.txt` puis redémarrer l'environnement.
+"""))
+
+    cells.append(code("""
+# ==== Bootstrap Colab / environnement ====
+import os
+import subprocess
+import sys
+from pathlib import Path
+
+IN_COLAB = "google.colab" in sys.modules
+REPO_URL = "https://github.com/Falilou-MFD/projet_ecg.git"
+BRANCH = "V2"
+REPO_DIR = Path("/content/projet_ecg")
+
+if IN_COLAB:
+    if not REPO_DIR.exists():
+        subprocess.run(["git", "clone", "--branch", BRANCH, "--depth", "1", REPO_URL, str(REPO_DIR)], check=True)
+    os.chdir(REPO_DIR)
+    # Colab fournit déjà TensorFlow/Keras, numpy, pandas, matplotlib et Pillow.
+    subprocess.run(
+        [sys.executable, "-m", "pip", "install", "-q",
+         "opencv-python-headless", "scikit-learn", "seaborn", "tqdm"],
+        check=False,
+    )
+    if not Path("Datasets_ECG/raw").exists():
+        print("Téléchargement des données brutes (~587 Mo, vérifié SHA-256)…")
+        subprocess.run([sys.executable, "data.py", "download"], check=True)
+else:
+    if not Path("config.py").exists() and (Path.cwd().parent / "config.py").exists():
+        os.chdir(Path.cwd().parent)
+
+print("Mode :", "Google Colab" if IN_COLAB else "local", "| dossier de travail :", Path.cwd())
+"""))
+
+    cells.append(md("""
 ## 0. Imports et configuration
 """))
 
