@@ -1,0 +1,40 @@
+{
+  "description": "Reproduction du split aléatoire V1 (train_test_split stratifié, seed=42, test=15 %, puis val=15 % du reste) sur les 928 fichiers bruts.",
+  "n_raw_files": 928,
+  "n_unique_images": 491,
+  "n_exact_duplicates": 437,
+  "v1_split_sizes": {
+    "train": 648,
+    "val": 140,
+    "test": 140
+  },
+  "v1_train_unique_images": 398,
+  "v1_test_images_with_exact_duplicate_in_train": 78,
+  "v1_test_leakage_pct": 55.7,
+  "v1_per_class": {
+    "Normal": {
+      "n_test": 43,
+      "n_test_avec_doublon_dans_train": 25,
+      "pct_fuite": 58.1
+    },
+    "IDM": {
+      "n_test": 36,
+      "n_test_avec_doublon_dans_train": 36,
+      "pct_fuite": 100.0
+    },
+    "Antecedent_IDM": {
+      "n_test": 26,
+      "n_test_avec_doublon_dans_train": 17,
+      "pct_fuite": 65.4
+    },
+    "Arythmie": {
+      "n_test": 35,
+      "n_test_avec_doublon_dans_train": 0,
+      "pct_fuite": 0.0
+    }
+  },
+  "v2_split": {
+    "policy": "déduplication SHA-256 + split stratifié sur images uniques",
+    "leakage_pct": 0.0
+  }
+}
